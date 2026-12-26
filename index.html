@@ -3,39 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Millan — Ayollar Ko'ylaklari Do'koni</title>
+    <title>MILAN BLUE — Ayollar Ko'ylaklari Do'koni</title>
     <style>
         * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { margin: 0; background: #faf8f9; color: #2d3436; }
+        body { margin: 0; background: #f8f7f5; color: #1a2536; }
         
-        /* Tepasi (Header) va Emblema */
-        header { background: linear-gradient(135deg, #1e131a 0%, #3a2230 100%); color: #fff; padding: 14px 22px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border-bottom: 2px solid #d4af37; }
-        .brand-logo { display: flex; align-items: center; gap: 12px; }
-        .brand-text { display: flex; flex-direction: column; }
-        .brand-title { font-family: Georgia, 'Times New Roman', serif; font-size: 24px; font-weight: bold; letter-spacing: 3px; color: #f5d77f; line-height: 1; }
-        .brand-sub { font-size: 10px; letter-spacing: 2.5px; color: #e0d6d9; text-transform: uppercase; margin-top: 3px; }
+        /* Tepasi (Header) — Logotip rangiga mos och krem-oq fon */
+        header { background: #faf8f5; color: #132238; padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px rgba(19, 34, 56, 0.08); border-bottom: 1px solid #e6e2dc; }
+        .logo-container { display: flex; align-items: center; }
+        .logo-container img { height: 64px; width: auto; object-fit: contain; mix-blend-mode: multiply; }
         
-        .cart-btn { background: #d63031; color: white; border: 1px solid rgba(255,255,255,0.2); padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 14px; transition: 0.2s; }
-        .cart-btn:hover { background: #b32425; }
+        .cart-btn { background: #132238; color: #fff; border: none; padding: 10px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; transition: 0.2s; }
+        .cart-btn:hover { background: #233b5e; }
 
         /* Qidiruv qismi */
         .search-bar { max-width: 1150px; margin: 20px auto 0; padding: 0 15px; }
-        .search-bar input { width: 100%; padding: 12px 16px; border: 1px solid #dfe6e9; border-radius: 8px; font-size: 15px; outline: none; }
-        .search-bar input:focus { border-color: #d4af37; }
+        .search-bar input { width: 100%; padding: 12px 16px; border: 1px solid #dcd9d2; border-radius: 8px; font-size: 15px; outline: none; background: #fff; }
+        .search-bar input:focus { border-color: #132238; }
 
         /* Mahsulotlar ro'yxati */
         .container { max-width: 1150px; margin: 20px auto; padding: 0 15px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
-        .card { background: white; border-radius: 12px; padding: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
+        .card { background: white; border-radius: 12px; padding: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s; }
         .card:hover { transform: translateY(-4px); }
         .card img { width: 100%; height: 310px; object-fit: cover; border-radius: 8px; background: #eee; }
-        .card h3 { margin: 12px 0 6px; font-size: 17px; color: #2d3436; }
-        .price { color: #00b894; font-size: 18px; font-weight: bold; margin-bottom: 10px; }
+        .card h3 { margin: 12px 0 6px; font-size: 17px; color: #132238; }
+        .price { color: #009473; font-size: 18px; font-weight: bold; margin-bottom: 10px; }
         
         /* O'lcham tanlash */
         .size-select { width: 100%; padding: 8px; margin-bottom: 10px; border-radius: 6px; border: 1px solid #dfe6e9; font-size: 14px; background: #fff; }
         
-        .buy-btn { background: #6c5ce7; color: white; border: none; padding: 11px; width: 100%; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600; transition: 0.2s; }
-        .buy-btn:hover { background: #5849be; }
+        .buy-btn { background: #2c4a75; color: white; border: none; padding: 11px; width: 100%; border-radius: 6px; cursor: pointer; font-size: 15px; font-weight: 600; transition: 0.2s; }
+        .buy-btn:hover { background: #132238; }
 
         /* Savatcha oynasi (Modal) */
         #cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); justify-content: center; align-items: center; z-index: 200; }
@@ -44,34 +42,15 @@
         .remove-btn { background: #ff4757; color: white; border: none; border-radius: 4px; padding: 4px 8px; cursor: pointer; font-size: 12px; }
         
         .customer-info input { width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #ccc; border-radius: 6px; }
-        .order-btn { background: #00b894; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 12px; }
+        .order-btn { background: #009473; color: white; border: none; padding: 12px; width: 100%; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 12px; }
         .close-btn { margin-top: 8px; width: 100%; padding: 10px; border: none; background: #dfe6e9; border-radius: 6px; cursor: pointer; font-weight: 600; }
     </style>
 </head>
 <body>
 
 <header>
-    <div class="brand-logo">
-        <!-- Oltin rangli Millan Emblemasi -->
-        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
-            <circle cx="32" cy="32" r="30" stroke="url(#goldGrad)" stroke-width="2.5" fill="rgba(212, 175, 55, 0.08)"/>
-            <circle cx="32" cy="32" r="25" stroke="url(#goldGrad)" stroke-width="0.8" stroke-dasharray="3 2"/>
-            <!-- Toj (Crown) belgisi -->
-            <path d="M22 20L26 14L32 19L38 14L42 20H22Z" fill="url(#goldGrad)"/>
-            <!-- M harfi monogramma -->
-            <path d="M18 45V25L32 37L46 25V45" stroke="url(#goldGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <defs>
-                <linearGradient id="goldGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#f9e29c"/>
-                    <stop offset="50%" stop-color="#d4af37"/>
-                    <stop offset="100%" stop-color="#aa7c11"/>
-                </linearGradient>
-            </defs>
-        </svg>
-        <div class="brand-text">
-            <span class="brand-title">MILLAN</span>
-            <span class="brand-sub">Luxury Fashion</span>
-        </div>
+    <div class="logo-container">
+        <img src="logo.jpg" alt="MILAN BLUE">
     </div>
     <button class="cart-btn" onclick="toggleCart()">Savatcha (<span id="count">0</span>)</button>
 </header>
